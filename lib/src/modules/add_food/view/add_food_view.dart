@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:food_delivery_app_chef/src/core/constants/app_colors.dart';
 import 'package:food_delivery_app_chef/src/core/widgets/custom_button.dart';
 import 'package:food_delivery_app_chef/src/core/widgets/custom_checkbox.dart';
@@ -56,9 +57,9 @@ class AddFoodView extends GetView<AddFoodController> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 120),
+                  SizedBox(height: 120.h),
                   _buildFoodNameSession(),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   _buildCategorySession(
                     category: categories,
                     selectedCategory: selectedCategory,
@@ -66,34 +67,34 @@ class AddFoodView extends GetView<AddFoodController> {
                       selectedCategory = value;
                     },
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   _buildUploadSession(),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   _buildPriceSession(isPickup: isPickup),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
                         child: CustomMainText(text: 'INGRIDIENTS'),
                       ),
-                      SizedBox(height: 10),
+                      SizedBox(height: 10.h),
                       _buildIngridientBasic(),
-                      SizedBox(height: 10),
+                      SizedBox(height: 10.h),
                       _buildIngridientFruit(),
                     ],
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   _buildDetialFoodSession(),
-                  SizedBox(height: 120),
+                  SizedBox(height: 120.h),
                 ],
               ),
             ),
           ),
           Positioned(
-            top: 50,
+            top: 50.h,
             left: 0,
             right: 0,
             child: CustomTopbar(
@@ -105,9 +106,9 @@ class AddFoodView extends GetView<AddFoodController> {
             ),
           ),
           Positioned(
-            bottom: 20,
-            left: 16,
-            right: 16,
+            bottom: 20.h,
+            left: 16.w,
+            right: 16.w,
             child: CustomButton(text: 'Save'),
           ),
         ],
@@ -119,18 +120,18 @@ class AddFoodView extends GetView<AddFoodController> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomMainText(text: 'DETAILS OF FOOD'),
-              SizedBox(height: 10),
+              SizedBox(height: 10.h),
               Container(
-                height: 160,
+                height: 160.h,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(20.r),
                   border: Border.all(color: Colors.grey.shade300),
                 ),
               ),
@@ -145,46 +146,51 @@ class AddFoodView extends GetView<AddFoodController> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               CustomMainText(text: 'Basic'),
-              Text('See all', style: TextStyle(color: Colors.deepOrange)),
+              Text(
+                'See all',
+                style: TextStyle(color: Colors.deepOrange, fontSize: 14.sp),
+              ),
             ],
           ),
         ),
-        SizedBox(height: 10),
+        SizedBox(height: 10.h),
         SizedBox(
-          height: 100,
+          height: 100.h,
           width: double.infinity,
           child: ListView.builder(
             itemCount: 8,
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 10),
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
             itemBuilder: (context, index) {
               return Container(
-                margin: EdgeInsets.symmetric(horizontal: 6),
+                margin: EdgeInsets.symmetric(horizontal: 6.w),
                 child: Column(
                   children: [
                     CircleAvatar(
                       backgroundColor: AppColors.primaryColor.withOpacity(0.2),
-                      radius: 24,
+                      radius: 24.r,
                       child: Padding(
-                        padding: const EdgeInsets.all(14.0),
+                        padding: EdgeInsets.all(14.0.r),
                         child: Image.asset(
                           'assets/icons/user (1).png',
                           color: AppColors.primaryColor,
+                          width: 24.w,
+                          height: 24.h,
                         ),
                       ),
                     ),
-                    SizedBox(height: 5),
+                    SizedBox(height: 5.h),
                     Text(
                       'Salt',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 12.sp,
                         color: Colors.grey,
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Sen',
@@ -204,47 +210,52 @@ class AddFoodView extends GetView<AddFoodController> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               CustomMainText(text: 'Basic'),
-              Text('See all', style: TextStyle(color: Colors.deepOrange)),
+              Text(
+                'See all',
+                style: TextStyle(color: Colors.deepOrange, fontSize: 14.sp),
+              ),
             ],
           ),
         ),
-        SizedBox(height: 10),
+        SizedBox(height: 10.h),
         SizedBox(
-          height: 100,
+          height: 100.h,
           width: double.infinity,
           child: ListView.builder(
             itemCount: 8,
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 10),
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
             itemBuilder: (context, index) {
               return Container(
-                margin: EdgeInsets.symmetric(horizontal: 6),
+                margin: EdgeInsets.symmetric(horizontal: 6.w),
                 child: Column(
                   children: [
                     CircleAvatar(
                       // ignore: deprecated_member_use
                       backgroundColor: AppColors.primaryColor.withOpacity(0.2),
-                      radius: 24,
+                      radius: 24.r,
                       child: Padding(
-                        padding: const EdgeInsets.all(14.0),
+                        padding: EdgeInsets.all(14.0.r),
                         child: Image.asset(
                           'assets/icons/user (1).png',
                           color: AppColors.primaryColor,
+                          width: 24.w,
+                          height: 24.h,
                         ),
                       ),
                     ),
-                    SizedBox(height: 5),
+                    SizedBox(height: 5.h),
                     Text(
                       'Salt',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 12.sp,
                         color: Colors.grey,
                         fontWeight: FontWeight.bold,
                         fontFamily: 'Sen',
@@ -262,19 +273,19 @@ class AddFoodView extends GetView<AddFoodController> {
 
   Widget _buildPriceSession({required bool isPickup}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomMainText(text: 'PRICE'),
-          SizedBox(height: 10),
+          SizedBox(height: 10.h),
           Row(
             children: [
               Expanded(
                 child: CustomTextField(obscureText: false, hintText: '\$XX'),
               ),
-              SizedBox(width: 10),
+              SizedBox(width: 10.w),
               Expanded(
                 child: CustomCheckbox(
                   value: isPickup,
@@ -282,7 +293,7 @@ class AddFoodView extends GetView<AddFoodController> {
                   onTap: () {},
                 ),
               ),
-              SizedBox(width: 10),
+              SizedBox(width: 10.w),
               Expanded(
                 child: CustomCheckbox(
                   value: !isPickup,
@@ -303,19 +314,19 @@ class AddFoodView extends GetView<AddFoodController> {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: CustomMainText(text: 'UPLOAD PHOTO/VIDEO'),
         ),
-        SizedBox(height: 10),
+        SizedBox(height: 10.h),
         SizedBox(
-          height: 120,
+          height: 120.h,
           width: double.infinity,
           child: ListView.builder(
             itemCount: 5,
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
             physics: BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 10),
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
             itemBuilder: (context, index) {
               return CustomUploadFood();
             },
@@ -331,13 +342,13 @@ class AddFoodView extends GetView<AddFoodController> {
     required ValueChanged<FoodCategory?> onChanged,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           CustomMainText(text: 'CATEGORY'),
-          SizedBox(height: 10),
+          SizedBox(height: 10.h),
           CustomDropdown(
             items: category,
             value: selectedCategory,
@@ -350,13 +361,13 @@ class AddFoodView extends GetView<AddFoodController> {
 
   Widget _buildFoodNameSession() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           CustomMainText(text: 'ITEM NAME'),
-          SizedBox(height: 10),
+          SizedBox(height: 10.h),
           CustomTextField(obscureText: false, hintText: 'Enter your food'),
         ],
       ),

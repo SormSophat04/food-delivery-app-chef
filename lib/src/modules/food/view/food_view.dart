@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:food_delivery_app_chef/src/core/constants/app_colors.dart';
-import 'package:food_delivery_app_chef/src/modules/add_food/controller/add_food_controller.dart';
+import 'package:food_delivery_app_chef/src/modules/food/controller/food_controller.dart';
+import 'package:food_delivery_app_chef/src/modules/food/widgets/custom_tap_bar.dart';
+import 'package:food_delivery_app_chef/src/modules/food/widgets/custom_loading.dart';
 import 'package:get/get.dart';
 
-class FoodView extends GetView<AddFoodController> {
+class FoodView extends GetView<FoodController> {
   const FoodView({super.key});
 
   @override
@@ -17,57 +19,64 @@ class FoodView extends GetView<AddFoodController> {
             width: double.infinity,
             height: double.infinity,
             child: Obx(
-              () => ListView.builder(
-                itemCount: controller.addFoodList.length,
-                shrinkWrap: true,
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.only(
-                  top: 120.h,
-                  left: 16.w,
-                  right: 16.w,
-                  bottom: 100.h,
-                ),
-                itemBuilder: (context, index) {
-                  return Container(
-                    width: double.infinity,
-                    margin: EdgeInsets.only(bottom: 10.h),
-                    height: 102.h,
-                    child: Row(
-                      children: [
-                        _buildFoodImage(index, controller),
-                        SizedBox(width: 10.w),
-                        Expanded(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 10.h),
-                            child: Column(
-                              children: [
-                                _buildName(index, controller),
-                                SizedBox(height: 10.h),
-                                _buildPrice(index, controller),
-                              ],
-                            ),
+              () => controller.foodList.isEmpty
+                  ? const FoodViewSkeleton()
+                  : ListView.builder(
+                      itemCount: controller.foodList.length,
+                      shrinkWrap: true,
+                      physics: const BouncingScrollPhysics(),
+                      padding: EdgeInsets.only(
+                        top: 120.h,
+                        left: 16.w,
+                        right: 16.w,
+                        bottom: 100.h,
+                      ),
+                      itemBuilder: (context, index) {
+                        return Container(
+                          width: double.infinity,
+                          margin: EdgeInsets.only(bottom: 10.h),
+                          height: 102.h,
+                          child: Row(
+                            children: [
+                              _buildFoodImage(index, controller),
+                              SizedBox(width: 10.w),
+                              Expanded(
+                                child: Padding(
+                                  padding:
+                                      EdgeInsets.symmetric(vertical: 10.h),
+                                  child: Column(
+                                    children: [
+                                      _buildName(index, controller),
+                                      SizedBox(height: 10.h),
+                                      _buildPrice(index, controller),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
             ),
           ),
-
           Positioned(
             top: 0,
             left: 0,
             right: 0,
-            child: Container(height: 110.h, color: AppColors.primaryColor),
+            child: Container(
+              height: 110.h,
+              color: AppColors.primaryColor,
+              padding: const EdgeInsets.only(top: 70),
+              child: CustomTapBar(),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildPrice(int index, AddFoodController controller) {
+  Widget _buildPrice(int index, FoodController controller) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -76,6 +85,7 @@ class FoodView extends GetView<AddFoodController> {
           padding: EdgeInsets.symmetric(horizontal: 10.w),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20.r),
+            // ignore: deprecated_member_use
             color: AppColors.primaryColor.withOpacity(0.2),
           ),
           child: Center(
@@ -91,7 +101,7 @@ class FoodView extends GetView<AddFoodController> {
           ),
         ),
         Text(
-          "\$${controller.addFoodList[index].price}",
+          "\$${controller.foodList[index].price}",
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
@@ -103,12 +113,12 @@ class FoodView extends GetView<AddFoodController> {
     );
   }
 
-  Widget _buildName(int index, AddFoodController controller) {
+  Widget _buildName(int index, FoodController controller) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          controller.addFoodList[index].name.toString(),
+          controller.foodList[index].name.toString(),
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w600,
@@ -121,14 +131,14 @@ class FoodView extends GetView<AddFoodController> {
     );
   }
 
-  Widget _buildFoodImage(int index, AddFoodController controller) {
+  Widget _buildFoodImage(int index, FoodController controller) {
     return Container(
       width: 102.w,
       height: 102.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10.r),
         image: DecorationImage(
-          image: NetworkImage(controller.addFoodList[index].image.toString()),
+          image: NetworkImage(controller.foodList[index].image.toString()),
           fit: BoxFit.cover,
         ),
       ),

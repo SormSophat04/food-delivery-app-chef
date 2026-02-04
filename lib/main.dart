@@ -4,8 +4,13 @@ import 'package:food_delivery_app_chef/src/core/binding/global_binding.dart';
 import 'package:food_delivery_app_chef/src/core/routes/app_route.dart';
 import 'package:food_delivery_app_chef/src/core/routes/app_screen.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final supabaseUrl = 'https://eiubsohqeufvwywumvkk.supabase.co';
+  final anonKey = 'sb_publishable_-9kgd610oo84i__fy6erUA_WfNTaLqf';
+  await Supabase.initialize(url: supabaseUrl, anonKey: anonKey);
   runApp(const MyApp());
 }
 

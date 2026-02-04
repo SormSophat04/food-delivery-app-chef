@@ -6,45 +6,30 @@ import 'package:food_delivery_app_chef/src/core/widgets/custom_checkbox.dart';
 import 'package:food_delivery_app_chef/src/core/widgets/custom_text_field.dart';
 import 'package:food_delivery_app_chef/src/core/widgets/custom_topbar.dart';
 import 'package:food_delivery_app_chef/src/modules/add_food/controller/add_food_controller.dart';
+import 'package:food_delivery_app_chef/src/modules/add_food/model/food_model.dart';
 import 'package:food_delivery_app_chef/src/modules/add_food/widgets/custom_dropdown.dart';
 import 'package:food_delivery_app_chef/src/modules/add_food/widgets/custom_main_text.dart';
 import 'package:food_delivery_app_chef/src/modules/add_food/widgets/custom_upload_food.dart';
+import 'package:food_delivery_app_chef/src/modules/auth/controller/auth_controller.dart';
 import 'package:get/get.dart';
 
 class AddFoodView extends GetView<AddFoodController> {
-  const AddFoodView({super.key});
+  AddFoodView({super.key});
+
+  final nameController = TextEditingController();
+  final priceController = TextEditingController();
+  final descriptionController = TextEditingController();
+  final imageUrlController = TextEditingController();
+
+  final AuthController authController = Get.find();
+
 
   @override
   Widget build(BuildContext context) {
     bool isPickup = true; // Define Data
-    final List<FoodCategory> categories = [
-      FoodCategory(
-        id: '1',
-        name: 'Fast Food',
-        icon: Icons.fastfood,
-        color: Colors.orange,
-      ),
-      FoodCategory(
-        id: '2',
-        name: 'Pizza',
-        icon: Icons.local_pizza,
-        color: Colors.redAccent,
-      ),
-      FoodCategory(
-        id: '3',
-        name: 'Dessert',
-        icon: Icons.icecream,
-        color: Colors.pinkAccent,
-      ),
-      FoodCategory(
-        id: '4',
-        name: 'Healthy',
-        icon: Icons.eco,
-        color: Colors.green,
-      ),
-    ];
 
-    FoodCategory? selectedCategory;
+    final selectedCategory = Rx<FoodCategory?>(null);
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: Stack(
@@ -60,15 +45,30 @@ class AddFoodView extends GetView<AddFoodController> {
                   SizedBox(height: 120.h),
                   _buildFoodNameSession(),
                   SizedBox(height: 20.h),
-                  _buildCategorySession(
-                    category: categories,
-                    selectedCategory: selectedCategory,
-                    onChanged: (FoodCategory? value) {
-                      selectedCategory = value;
-                    },
-                  ),
+                  Obx(() {
+                    List<FoodCategory> foodCategories = controller.categoryList
+                        .map((c) {
+                          return FoodCategory(
+                            id: c.id.toString(),
+                            name: c.name ?? '',
+                            icon: _getIconForCategory(c.name),
+                            color: _getColorForCategory(c.name),
+                          );
+                        })
+                        .toList();
+
+                    return _buildCategorySession(
+                      category: foodCategories,
+                      selectedCategory: selectedCategory.value,
+                      onChanged: (FoodCategory? value) {
+                        selectedCategory.value = value;
+                      },
+                    );
+                  }),
                   SizedBox(height: 20.h),
                   _buildUploadSession(),
+                  SizedBox(height: 20.h),
+                  _buildImageTxtUrl(),
                   SizedBox(height: 20.h),
                   _buildPriceSession(isPickup: isPickup),
                   SizedBox(height: 20.h),
@@ -109,11 +109,57 @@ class AddFoodView extends GetView<AddFoodController> {
             bottom: 20.h,
             left: 16.w,
             right: 16.w,
-            child: CustomButton(text: 'Save'),
+            child: CustomButton(
+              // isLoading: controller.isLoading.value,
+              text: 'Save',
+              onTap: () => controller.createFood(
+                FoodModel(
+                  id: 0,
+                  restaurantId: int.tryParse(authController.userId.value) ?? 0,
+                  categoryId: int.parse(selectedCategory.value!.id),
+                  name: nameController.text,
+                  description: descriptionController.text,
+                  price: double.parse(priceController.text),
+                  isAvailable: true,
+                  image: imageUrlController.text,
+                  // 'https://rdjohns.co.uk/wp-content/uploads/2023/07/65229744_l-copy.png',
+                ),
+              ),
+            ),
           ),
         ],
       ),
     );
+  }
+
+  IconData _getIconForCategory(String? categoryName) {
+    switch (categoryName?.toLowerCase()) {
+      case 'pizza':
+        return Icons.local_pizza;
+      case 'sushi':
+        return Icons.ramen_dining;
+      case 'burger':
+        return Icons.eco;
+      case 'drink':
+        return Icons.fastfood;
+      default:
+        return Icons.restaurant;
+    }
+  }
+
+  Color _getColorForCategory(String? categoryName) {
+    switch (categoryName?.toLowerCase()) {
+      case 'drink':
+        return Colors.green;
+      case 'pizza':
+        return Colors.red;
+      case 'burger':
+        return Colors.brown;
+      case 'sushi':
+        return Colors.blue;
+      default:
+        return Colors.orange;
+    }
   }
 
   Widget _buildDetialFoodSession() {
@@ -133,6 +179,11 @@ class AddFoodView extends GetView<AddFoodController> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20.r),
                   border: Border.all(color: Colors.grey.shade300),
+                ),
+                child: CustomTextField(
+                  obscureText: false,
+                  hintText: 'Enter your food details',
+                  controller: descriptionController,
                 ),
               ),
             ],
@@ -283,7 +334,11 @@ class AddFoodView extends GetView<AddFoodController> {
           Row(
             children: [
               Expanded(
-                child: CustomTextField(obscureText: false, hintText: '\$XX'),
+                child: CustomTextField(
+                  obscureText: false,
+                  hintText: '\$XX',
+                  controller: priceController,
+                ),
               ),
               SizedBox(width: 10.w),
               Expanded(
@@ -328,7 +383,23 @@ class AddFoodView extends GetView<AddFoodController> {
             physics: BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(horizontal: 10.w),
             itemBuilder: (context, index) {
-              return CustomUploadFood();
+              return GestureDetector(
+                onTap: () => controller.pickerImage(),
+                child: controller.imageFile == null
+                    ? const CustomUploadFood()
+                    : Container(
+                        height: 120,
+                        width: 110,
+                        margin: EdgeInsets.symmetric(horizontal: 6.w),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10.r),
+                          image: DecorationImage(
+                            image: FileImage(controller.imageFile!),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+              );
             },
           ),
         ),
@@ -368,7 +439,30 @@ class AddFoodView extends GetView<AddFoodController> {
         children: [
           CustomMainText(text: 'ITEM NAME'),
           SizedBox(height: 10.h),
-          CustomTextField(obscureText: false, hintText: 'Enter your food'),
+          CustomTextField(
+            obscureText: false,
+            hintText: 'Enter your food',
+            controller: nameController,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildImageTxtUrl() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          CustomMainText(text: 'OR ENTER IMAGE URL'),
+          SizedBox(height: 10.h),
+          CustomTextField(
+            obscureText: false,
+            hintText: 'Enter your image url',
+            controller: imageUrlController,
+          ),
         ],
       ),
     );

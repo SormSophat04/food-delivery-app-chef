@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:food_delivery_app_chef/src/core/constants/app_colors.dart';
 
 class CustomTextField extends StatefulWidget {
   final bool obscureText;

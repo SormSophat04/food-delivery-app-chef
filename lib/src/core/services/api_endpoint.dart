@@ -7,9 +7,15 @@ class ApiEndpoint {
 
   // Food
   static const String foodList = '/foods';
-  static const String addFood = '/foods/add';
-  static const String updateFood = '/foods/update';
-  static const String deleteFood = '/foods/delete';
+  static const String foodAction = '/foods/{id}';
+
+  // Category
+  static const String categoryList = '/categories';
+  static const String categoryAction = '/categories/{id}';
+
+  // Order
+  static const String orderList = '/orders';
+  static const String orderAction = '/orders/{id}';
 
   // Dashboard
   static const String dashboardStats = '/dashboard/stats';

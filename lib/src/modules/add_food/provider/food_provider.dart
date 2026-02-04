@@ -5,15 +5,32 @@ import 'package:food_delivery_app_chef/src/modules/add_food/model/food_model.dar
 class FoodProvider {
   final ApiProvider _apiProvider = ApiProvider();
 
-  Future<List> getFoodList() async {
+  //Get All
+  Future<List<FoodModel>> getFoods() async {
     final response = await _apiProvider.get(ApiEndpoint.foodList);
-    List<dynamic> data = response.data;
-    return data;
+    return (response.data as List).map((e) => FoodModel.fromJson(e)).toList();
   }
 
-  Future<List<FoodModel>> addFood(Map<String, dynamic> body) async {
-    final response = await _apiProvider.post(ApiEndpoint.addFood, body: body);
-    List<FoodModel> data = response.data;
-    return data;
+  //Get by ID
+  Future<List<FoodModel>> getFoodById(int id) async {
+    final response = await _apiProvider.get('${ApiEndpoint.foodList}/$id');
+    return (response.data as List).map((e) => FoodModel.fromJson(e)).toList();
+  }
+
+  //Create Food
+  Future<void> createFood(FoodModel food) async {
+    final body = food.toJson(includeId: false)
+      ..removeWhere((key, value) => value == null);
+    await _apiProvider.post(ApiEndpoint.foodList, body: body);
+  }
+
+  //Update Food
+  Future<void> updateFood(FoodModel food) async {
+    await _apiProvider.put('${ApiEndpoint.foodList}/${food.id}', body: food.toJson());
+  }
+
+  //Delete Food
+  Future<void> deleteFood(int id) async {
+    await _apiProvider.delete('${ApiEndpoint.foodList}/$id');
   }
 }
